@@ -17,6 +17,10 @@ def main() -> int:
         output_dir = program_dir / "output"
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
+    # A one-line entry must stay a single line of 1-200 characters.
+    if not 1 <= len(LINE) <= 200:
+        print(f"error: funny line is {len(LINE)} characters, expected 1-200", file=sys.stderr)
+        return 1
     target.write_text(LINE, encoding="utf-8")
     print(f"Wrote {target}")
     return 0
